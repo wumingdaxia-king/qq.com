@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>网络安全教学 - 钓鱼网站识别演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .header .warning {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .demo-box {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .demo-header {
+            background: #34495e;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+        
+        .demo-content {
+            padding: 20px;
+        }
+        
+        .url-comparison {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+        
+        .url-good {
+            color: #27ae60;
+            margin: 5px 0;
+        }
+        
+        .url-bad {
+            color: #e74c3c;
+            margin: 5px 0;
+        }
+        
+        .explanation {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .explanation h3 {
+            color: #2980b9;
+            margin-bottom: 10px;
+        }
+        
+        .explanation ul {
+            margin-left: 20px;
+            color: #2c3e50;
+        }
+        
+        .explanation li {
+            margin: 8px 0;
+        }
+        
+        .tip-box {
+            background: #fef9e7;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .example-box {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 15px 0;
+            background: #fafafa;
+        }
+        
+        .fake-login {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        .fake-input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .fake-button {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .fake-button:hover {
+            background: #2980b9;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .checklist {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .checklist h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .checklist-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔐 网络安全教育：如何识别钓鱼网站</h1>
+        <p class="warning">⚠️ 本演示仅用于网络安全教育，提高防范意识</p>
+    </div>
+    
+    <div class="container">
+        <!-- 左侧：教学区 -->
+        <div class="demo-box">
+            <div class="demo-header">📚 钓鱼网站识别指南</div>
+            <div class="demo-content">
+                <div class="tip-box">
+                    <strong>🎯 什么是钓鱼网站？</strong>
+                    <p style="margin-top: 10px;">钓鱼网站是攻击者创建的假网站，模仿真实网站的外观，目的是窃取用户的账号密码。</p>
+                </div>
+                
+                <div class="url-comparison">
+                    <strong>🔍 URL对比示例：</strong>
+                    <div class="url-good">✅ 真实QQ邮箱: https://mail.qq.com</div>
+                    <div class="url-bad">❌ 钓鱼网站: https://mail.qq.com.secure-login.com</div>
+                    <div class="url-bad">❌ 钓鱼网站: https://mail.qq.com@evil.com</div>
+                    <div class="url-bad">❌ 钓鱼网站: https://rnail.qq.com</div>
+                </div>
+                
+                <div class="explanation">
+                    <h3>🚩 钓鱼网站的常见特征：</h3>
+                    <ul>
+                        <li>网址与官方网址略有不同（拼写错误、额外字符）</li>
+                        <li>使用子域名欺骗（如 mail.qq.com.phishing.com）</li>
+                        <li>没有SSL安全锁图标，或点击锁图标显示证书异常</li>
+                        <li>页面设计粗糙，图片质量差</li>
+                        <li>要求提供额外个人信息</li>
+                        <li>紧急语气催促立即登录</li>
+                        <li>通过邮件或短信中的链接进入</li>
+                    </ul>
+                </div>
+                
+                <div class="checklist">
+                    <h3>✅ 安全登录检查清单：</h3>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check1">
+                        <label for="check1">网址是否正确 (mail.qq.com)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check2">
+                        <label for="check2">地址栏有🔒锁图标</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check3">
+                        <label for="check3">证书颁发给腾讯公司</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check4">
+                        <label for="check4">不是通过邮件链接进入</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check5">
+                        <label for="check5">页面没有拼写错误</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧：模拟演示区 -->
+        <div class="demo-box">
+            <div class="demo-header">🎣 钓鱼网站模拟演示（仅教学）</div>
+            <div class="demo-content">
+                <div class="note">
+                    <strong>⚠️ 教学提示：</strong> 这是一个模拟的钓鱼页面，用于演示其工作原理。请勿输入真实密码！
+                </div>
+                
+                <div class="example-box">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <span style="font-size: 40px;">🐧</span>
+                        <h3 style="color: #1a73e8;">QQ邮箱</h3>
+                    </div>
+                    
+                    <!-- 模拟的钓鱼URL -->
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 13px;">
+                        <span style="color: #dc3545;">⚠️ 欺骗性URL：</span>
+                        <code style="color: #1a73e8;">https://mail.qq.com.secure-verify.com/login</code>
+                    </div>
+                    
+                    <div class="fake-login">
+                        <input type="text" class="fake-input" placeholder="QQ号码/邮箱" id="demoUser" value="test_user" disabled>
+                        <input type="password" class="fake-input" placeholder="密码" id="demoPass" value="test123" disabled>
+                        
+                        <div style="display: flex; gap: 10px; margin: 15px 0;">
+                            <input type="checkbox" id="demoRemember" checked disabled>
+                            <label for="demoRemember">记住登录状态</label>
+                        </div>
+                        
+                        <!-- 注意：这个按钮只显示提示，不收集任何数据 -->
+                        <button class="fake-button" onclick="showEducationalMessage()">登录演示</button>
+                    </div>
+                    
+                    <div id="demoMessage" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
+                </div>
+                
+                <div class="explanation" style="margin-top: 15px;">
+                    <h4>🔍 这个演示说明了什么？</h4>
+                    <ul>
+                        <li>钓鱼网站会模仿真实网站的界面</li>
+                        <li>URL欺骗是最常用的手法</li>
+                        <li>用户如果不仔细检查网址就可能上当</li>
+                        <li>真实场景中，输入的密码会被窃取</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 防护知识区 -->
+    <div style="background: white; border-radius: 10px; padding: 20px; margin-top: 20px;">
+        <h3 style="color: #2c3e50; margin-bottom: 15px;">🛡️ 如何保护自己？</h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            <div style="background: #e8f4fd; padding: 15px; border-radius: 8px;">
+                <h4 style="color: #2980b9; margin-bottom: 10px;">1️⃣ 手动输入网址</h4>
+                <p style="color: #2c3e50; font-size: 14px;">不要点击邮件或消息中的链接，手动输入官方网址：mail.qq.com</p>
+            </div>
+            
+            <div style="background: #e8f4fd; padding: 15px; border-radius: 8px;">
+                <h4 style="color: #2980b9; margin-bottom: 10px;">2️⃣ 检查SSL证书</h4>
+                <p style="color: #2c3e50; font-size: 14px;">点击地址栏的锁图标，查看证书信息是否与网站相符</p>
+            </div>
+            
+            <div style="background: #e8f4fd; padding: 15px; border-radius: 8px;">
+                <h4 style="color: #2980b9; margin-bottom: 10px;">3️⃣ 使用双重认证</h4>
+                <p style="color: #2c3e50; font-size: 14px;">开启QQ安全中心的登录保护，即使密码泄露也无法登录</p>
+            </div>
+            
+            <div style="background: #e8f4fd; padding: 15px; border-radius: 8px;">
+                <h4 style="color: #2980b9; margin-bottom: 10px;">4️⃣ 定期修改密码</h4>
+                <p style="color: #2c3e50; font-size: 14px;">使用不同网站的密码不要相同，定期更换密码</p>
+            </div>
+        </div>
+        
+        <div style="background: #f8d7da; border-radius: 8px; padding: 15px; margin-top: 20px;">
+            <h4 style="color: #721c24; margin-bottom: 10px;">⚖️ 法律提示</h4>
+            <p style="color: #721c24; font-size: 14px;">
+                根据《中华人民共和国刑法》第285、286条，制作和传播钓鱼网站属于违法行为，
+                可能面临刑事责任。本演示仅用于网络安全教育，提高公众防范意识。
+            </p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2024 网络安全教育演示 | 提高警惕，防范钓鱼攻击</p>
+    </div>
+
+    <script>
+        // 教育提示函数 - 不收集任何数据
+        function showEducationalMessage() {
+            const demoMessage = document.getElementById('demoMessage');
+            const user = document.getElementById('demoUser').value;
+            
+            demoMessage.style.display = 'block';
+            demoMessage.style.background = '#f8d7da';
+            demoMessage.style.color = '#721c24';
+            demoMessage.innerHTML = `
+                ⚠️ 教学演示提示<br>
+                在真实的钓鱼网站中，<br>
+                您输入的账号 "${user}" 和密码会被窃取！<br>
+                <span style="font-size: 12px; margin-top: 10px; display: block;">
+                请始终检查网址是否为 mail.qq.com
+                </span>
+            `;
+            
+            // 3秒后清除提示
+            setTimeout(() => {
+                demoMessage.style.display = 'none';
+            }, 5000);
+            
+            // 控制台输出提示
+            console.log('%c⚠️ 网络安全教学提示', 'color: #dc3545; font-size: 14px; font-weight: bold;');
+            console.log('请勿在可疑网站输入真实密码');
+            console.log('始终检查网址是否为官方域名');
+        }
+    </script>
+</body>
+</html>
